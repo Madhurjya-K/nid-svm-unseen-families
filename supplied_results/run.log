@@ -1,0 +1,89 @@
+{
+ "train_rows": 125973,
+ "test_rows": 22544,
+ "train_family_counts": {
+  "Normal": 67343,
+  "DoS": 45927,
+  "Probe": 11656,
+  "R2L": 995,
+  "U2R": 52
+ },
+ "test_family_counts": {
+  "Normal": 9711,
+  "DoS": 7460,
+  "R2L": 2885,
+  "Probe": 2421,
+  "U2R": 67
+ },
+ "novel_test_attack_types": [
+  "apache2",
+  "httptunnel",
+  "mailbomb",
+  "mscan",
+  "named",
+  "processtable",
+  "ps",
+  "saint",
+  "sendmail",
+  "snmpgetattack",
+  "snmpguess",
+  "sqlattack",
+  "udpstorm",
+  "worm",
+  "xlock",
+  "xsnoop",
+  "xterm"
+ ],
+ "novel_test_rows": 3750,
+ "test_attack_rows": 12833
+}
+C sweep linear {0.1: 0.9743, 1: 0.9762, 10: 0.9756} -> 1
+C sweep rbf {0.1: 0.9691, 1: 0.9868, 10: 0.9922} -> 10
+C sweep poly {0.1: 0.9763, 1: 0.9901, 10: 0.9925} -> 10
+C sweep sigmoid {0.1: 0.8862, 1: 0.8639, 10: 0.858} -> 0.1
+seed0 linear   in-dist acc 0.972 | official acc 0.743 DR 0.607 FPR 0.077 AUC 0.797 | fit 0.1s
+seed0 rbf      in-dist acc 0.993 | official acc 0.772 DR 0.625 FPR 0.034 AUC 0.887 | fit 0.3s
+seed0 poly     in-dist acc 0.993 | official acc 0.793 DR 0.664 FPR 0.036 AUC 0.852 | fit 0.4s
+seed0 sigmoid  in-dist acc 0.890 | official acc 0.770 DR 0.663 FPR 0.089 AUC 0.839 | fit 1.1s
+nystroem full-train {'acc': 0.7885911994322214, 'detection_rate': 0.6569781033273592, 'fpr': 0.03748326639892905, 'precision': 0.9586128482092098, 'f1': 0.7796375069354541, 'auc': 0.8563840506094051}
+seed1 linear   in-dist acc 0.973 | official acc 0.750 DR 0.617 FPR 0.074 AUC 0.789 | fit 0.6s
+seed1 rbf      in-dist acc 0.991 | official acc 0.788 DR 0.652 FPR 0.033 AUC 0.885 | fit 0.2s
+seed1 poly     in-dist acc 0.991 | official acc 0.810 DR 0.693 FPR 0.035 AUC 0.866 | fit 0.4s
+seed1 sigmoid  in-dist acc 0.898 | official acc 0.755 DR 0.637 FPR 0.090 AUC 0.827 | fit 1.1s
+seed2 linear   in-dist acc 0.973 | official acc 0.753 DR 0.623 FPR 0.075 AUC 0.818 | fit 0.1s
+seed2 rbf      in-dist acc 0.992 | official acc 0.764 DR 0.610 FPR 0.032 AUC 0.902 | fit 0.2s
+seed2 poly     in-dist acc 0.993 | official acc 0.768 DR 0.621 FPR 0.037 AUC 0.848 | fit 0.4s
+seed2 sigmoid  in-dist acc 0.889 | official acc 0.760 DR 0.646 FPR 0.089 AUC 0.840 | fit 0.8s
+LOFO DoS linear 0.728 0.007
+LOFO DoS rbf 0.914 0.007
+LOFO DoS poly 0.278 0.008
+LOFO DoS sigmoid 0.776 0.098
+LOFO Probe linear 0.255 0.016
+LOFO Probe rbf 0.102 0.007
+LOFO Probe poly 0.335 0.009
+LOFO Probe sigmoid 0.288 0.042
+LOFO R2L linear 0.065 0.02
+LOFO R2L rbf 0.004 0.01
+LOFO R2L poly 0.011 0.01
+LOFO R2L sigmoid 0.175 0.117
+LOFO U2R linear 0.25 0.023
+LOFO U2R rbf 0.038 0.01
+LOFO U2R poly 0.327 0.011
+LOFO U2R sigmoid 0.442 0.125
+LOFO DoS linear 0.738 0.008
+LOFO DoS rbf 0.913 0.004
+LOFO DoS poly 0.928 0.004
+LOFO DoS sigmoid 0.782 0.097
+LOFO Probe linear 0.322 0.01
+LOFO Probe rbf 0.097 0.006
+LOFO Probe poly 0.423 0.008
+LOFO Probe sigmoid 0.274 0.052
+LOFO R2L linear 0.078 0.014
+LOFO R2L rbf 0.008 0.008
+LOFO R2L poly 0.01 0.005
+LOFO R2L sigmoid 0.163 0.099
+LOFO U2R linear 0.077 0.021
+LOFO U2R rbf 0.058 0.009
+LOFO U2R poly 0.462 0.01
+LOFO U2R sigmoid 0.192 0.115
+DONE

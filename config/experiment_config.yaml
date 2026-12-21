@@ -1,0 +1,15 @@
+profile: full
+train_n: 8000
+holdout_n: 6000
+e1_rng_seeds: [100, 101, 102]
+lofo_n: 5000
+family_cap: 3000
+normal_n: 3000
+e4_rng_seeds: [500, 501]
+e6_rng_seeds: [900, 901]
+e7_selection_seeds: [2100, 2101, 2102]
+e7_evaluation_seeds: [2200, 2201, 2202]
+e9_seeds: [3100, 3101, 3102, 3103, 3104, 3105, 3106, 3107, 3108, 3109]
+e8_draws: 50
+e8_sizes: [25, 50, 100, 200, 500, 1000, 2000]
+# Auditable protocol record. Current executable constants live in study.py and preserved scripts.

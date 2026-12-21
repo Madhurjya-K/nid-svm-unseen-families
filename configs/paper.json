@@ -1,0 +1,9 @@
+{
+  "name": "paper",
+  "n_train": 8000,
+  "seeds": 3,
+  "lofo_n": 5000,
+  "lofo_seeds": 2,
+  "sensitivity_seeds": 2,
+  "nystroem": true
+}

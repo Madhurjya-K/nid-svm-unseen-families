@@ -1,0 +1,24 @@
+# Protocol decisions and limits
+
+The supplied 19-page manuscript was read in full. Its numerical tables are reference claims, never input measurements. Preserved source is attributed to the supplied local project; original/ retains its earlier copies. Newly measured outputs live in results/full.
+
+## Sampling and seeds
+Original E1–E6 sampling remains unchanged: initial C selection uses NumPy default_rng(0), E1 uses default_rng(100 + seed) for three seeds, E4 uses default_rng(500 + seed) for two seeds including sequential draws for seen controls, E6 uses default_rng(900 + seed) for two seeds. Binary-label stratification preserves each pool's ratio. The original sampler independently rounds class counts; at the stated budgets the totals are checked by tests.
+
+The PDF omits numeric E7/E8/E9 seeds. Its E9 figure names seed 100 while the text says ten new seeds, despite E1 already using RNG seeds 100–102. Exact recreation is therefore not identifiable. This implementation fixes E7 selection to 2100–2102, strict nested final evaluation to 2200–2202, E9 to 3100–3109, and E8 to SeedSequence([4100, model_training_seed, m, draw]). E7 official evaluation and E8 training use the exact E1 training draws 100–102. Shared E8 draws across models enable pairing; each draw independently samples without replacement within itself, but draws can overlap. These are new measured replications, not asserted exact recovery of the manuscript.
+
+## Leakage and selection
+Every encoder and scaler is fitted on its training subset. E7 removes the outer family from the entire available pool before either ID or FA selection. No outer-family record affects preprocessing, candidate scores, or hyperparameter choice. FA rotates only over remaining families. Inner validation normals exclude training indices. Candidate ties resolve by ascending C then ascending gamma multiplier. ID optimises validation F1; FA averages held-family-versus-normal balanced accuracy over equal family and seed weights. E7 uses the full specified 76 candidates. The final nested validation records can be reused across selection seeds because the manuscript does not prescribe a globally reserved normal pool; final evaluation records never overlap final training. Outer family remains entirely unseen.
+
+E8 only uses labelled target normals for calibration, excludes every sampled normal from evaluation, and keeps all target attacks for evaluation. A label-aware target-normal sample emulates deployment normals; it does not establish practical cleanliness or drift robustness. Source-domain thresholds use NumPy's linear empirical quantile, preserving prior behavior; finite-sample FPR is not guaranteed to equal its target.
+
+## Matched FPR analysis
+Matched thresholds use the smallest observed normal score with a strict exceedance count no larger than floor(alpha*n). The achieved FPR is saved. Exactly 5% or 1% is not always attainable for finite sample sizes, especially when scores tie (forests). These thresholds use evaluation labels and are analysis only, never deployable calibration. ROC curve interpolation is for plotting only and is not a realised operating point.
+
+## Model and timing interpretation
+LinearSVC uses primal L2 squared-hinge loss, not the manuscript's generic hinge primal equation. Polynomial degree is 3 with coef0=1; sigmoid coef0=0. Gamma scale is recomputed on the encoded training matrix. Original selected C values are recomputed and reused in E1–E6 and E9; E6 and E7 explicitly override them. Scikit-learn HistGradientBoostingClassifier is used for E9, not LightGBM despite the manuscript's LightGBM citation. One-class SVM fits the classifier on normal records only; it shares preprocessing fitted on the paired training subset as stipulated for E9. Its anomaly score is negative decision_function. Forest probability scores are shifted by 0.5 so the common threshold 0 implements its usual class decision except exact ties.
+
+E7's retuned nested ID baseline is not the original E4/E9 default model; do not interchange their recall means. Timing is newly measured on the recorded Windows machine, not compared as exact reproduction. Original E1 exact-model fit excludes preprocessing; E5 Nyström includes it. Two process workers accelerate independent E7 folds while each numerical process uses one BLAS/OpenMP thread. There is no claim to reproduce a single-core wall-clock measurement.
+
+## Scientific scope
+NSL-KDD is historical simulated traffic. LOFO emulates unseen families; it does not establish real zero-day detection. Tiny U2R samples and unequal attack fractions limit inference. Tests quantify seed variation, not variation across independently collected networks. Manuscript placeholders (DOI, hardware, funding, author biography and code URL) are not treated as facts. No unauthorised license is applied.

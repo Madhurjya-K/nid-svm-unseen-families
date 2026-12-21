@@ -1,0 +1,9 @@
+{
+  "name": "smoke",
+  "n_train": 500,
+  "seeds": 1,
+  "lofo_n": 500,
+  "lofo_seeds": 1,
+  "sensitivity_seeds": 1,
+  "nystroem": false
+}
