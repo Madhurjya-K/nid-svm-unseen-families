@@ -1,0 +1,46 @@
+{
+  "state": "passed",
+  "checks": "Expected complete row counts, seed coverage, E8 held-out counts, E7 outer-family scope exclusion, conservative matched FPR, raw-score metric replay",
+  "evidence": {
+    "sensitivity_rbf.csv": {
+      "rows": 96,
+      "expected": 96
+    },
+    "e7_candidates.csv": {
+      "rows": 4788,
+      "expected": 4788
+    },
+    "e7_selected.csv": {
+      "rows": 40,
+      "expected": 40
+    },
+    "e7_official.csv": {
+      "rows": 24,
+      "expected": 24
+    },
+    "e7_nested.csv": {
+      "rows": 96,
+      "expected": 96
+    },
+    "e8_recalibration.csv": {
+      "rows": 16800,
+      "expected": 16800
+    },
+    "e9_official.csv": {
+      "rows": 90,
+      "expected": 90
+    },
+    "e9_lofo.csv": {
+      "rows": 360,
+      "expected": 360
+    },
+    "e9_attack_types.csv": {
+      "rows": 3330,
+      "expected": 3330
+    },
+    "e9_statistics.csv": {
+      "rows": 40,
+      "expected": 40
+    }
+  }
+}

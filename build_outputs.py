@@ -24,7 +24,7 @@ def save(fig,path):
     plt.close(fig)
 
 def bars(df,cols,title,path):
-    fig,ax=plt.subplots(figsize=(9,4.8));df[cols].plot.bar(ax=ax,color=COLORS,width=.8);ax.set(title=title,ylabel='Rate',xlabel=df.index.name or 'Model');ax.set_ylim(0,1.05);ax.tick_params(axis='x',rotation=25);ax.legend(fontsize=8);save(fig,path)
+    fig,ax=plt.subplots(figsize=(9,4.8));df[cols].plot.bar(ax=ax,color=COLORS,width=.8);ax.set(title=title,ylabel='Rate',xlabel=df.index.name or 'Model');ax.set_ylim(0,1.05);ax.tick_params(axis='x',rotation=25);handles,labels=ax.get_legend_handles_labels();friendly={'holdout_acc':'Hold-out accuracy','acc':'Official-test accuracy','detection_rate':'Detection rate','fpr':'False-positive rate','f1':'F1','auc':'AUC','DR_matched_0.05':'Detection at matched 5% FPR'};ax.legend(handles,[friendly.get(x,x.replace('_',' ')) for x in labels],fontsize=8);save(fig,path)
 
 def diagram(name,nodes,folder):
     folder.mkdir(parents=True,exist_ok=True);(folder/(name+'.mmd')).write_text('flowchart TD\n'+'\n'.join(f'  N{i}["{n.replace(chr(10),"<br/>")}"]'+(f' --> N{i+1}' if i<len(nodes)-1 else '') for i,n in enumerate(nodes)),encoding='utf8')
@@ -46,6 +46,15 @@ def build(out):
             families.append(dict(kernel=r['kernel'],seed=r['seed'],**r['family_recall'],known=r['known_attack_recall'],novel=r['novel_attack_recall']))
             for tag,v in r['threshold'].items():transfer.append(dict(kernel=r['kernel'],seed=r['seed'],target=tag,**v))
         rr=pd.DataFrame(runs);ff=pd.DataFrame(families);tt=pd.DataFrame(transfer)
+        confusion=[]
+        for seed in range(3):
+            for ki,k in enumerate(['linear','rbf','poly','sigmoid']):
+                fp=out/'raw_scores'/f'score_{14+seed*8+ki*2:04d}.npz'
+                if not fp.exists():continue
+                scores=np.load(fp)['score']
+                for fam in ['DoS','Probe','R2L','U2R']:
+                    mask=(te.family==fam)|(te.y==0);tn,fpn,fn,tp=confusion_matrix(te.y.values[mask],scores[mask]>0,labels=[0,1]).ravel();confusion.append(dict(seed=seed,kernel=k,family=fam,tn=int(tn),fp=int(fpn),fn=int(fn),tp=int(tp)))
+        if confusion:table(pd.DataFrame(confusion),tabs/'e2_confusion_counts')
         for name,df in [('overall_classification',rr),('family_detection',ff),('threshold_transfer',tt),('lofo',pd.DataFrame(d['lofo']))]:table(df,tabs/name)
         table(pd.DataFrame(d['C_sweep_val_f1']).rename_axis('C').reset_index(),tabs/'validation_selection');table(pd.DataFrame([dict(kernel=k,C=v) for k,v in d['chosen_C'].items()]),tabs/'kernel_configuration')
         bars(rr.groupby('kernel').mean(numeric_only=True),['holdout_acc','acc'],'Random hold-out versus official test',figs/'performance/protocol_gap');bars(rr.groupby('kernel').mean(numeric_only=True),['detection_rate','fpr','f1','auc'],'Kernel performance on KDDTest+',figs/'performance/kernel_comparison');bars(ff.groupby('kernel').mean(numeric_only=True),['DoS','Probe','R2L','U2R'],'Recall by attack family',figs/'performance/per_family_recall');bars(ff.groupby('kernel').mean(numeric_only=True),['known','novel'],'Known versus novel attack recall',figs/'performance/known_novel_recall')
@@ -103,6 +112,15 @@ def build(out):
             for i in range(2):
                 for j in range(2):ax.text(j,i,str(cm[i,j]),ha='center',va='center',color='white' if cm[i,j]>cm.max()/2 else 'black')
         fig.suptitle('Per-family confusion matrices, fresh seed 3100');save(fig,figs/'performance/confusion_matrices')
+    score_example=out/'e9_scores/rbf_3100.npz'
+    if score_example.exists():
+        z=np.load(score_example);s=z['score'];sv=z['holdout_score'];fig,axs=plt.subplots(2,1,figsize=(9,7));bins=np.arange(-3,3.21,.2)
+        for values,label in [(sv[z['holdout_y']==0],'Normal, source hold-out'),(s[te.y.values==0],'Normal, official test')]:axs[0].hist(np.clip(values,-3,3),bins=bins,weights=np.ones(len(values))/len(values),histtype='step',label=label)
+        for mask,label in [(((te.y==1)&~te.novel).values,'Known-type attack'),(te.novel.values,'Novel-type attack')]:
+            values=s[mask];axs[1].hist(np.clip(values,-3,3),bins=bins,weights=np.ones(len(values))/len(values),histtype='step',label=label)
+        threshold=np.quantile(sv[z['holdout_y']==0],.95)
+        for ax in axs:ax.axvline(0,color='grey',ls='--',label='Default threshold');ax.axvline(threshold,color=COLORS[1],ls=':',label='Source 5% threshold');ax.set_ylabel('Fraction of records per bin');ax.legend(fontsize=8)
+        axs[0].set_title('Shifted normal-score tail, fresh RBF seed 3100');axs[1].set_xlabel('RBF decision value (tails clipped)');save(fig,figs/'performance/score_shift_mechanism')
     p=out/'e9_statistics.csv'
     if p.exists():
         df=pd.read_csv(p);z=df.pivot(index='detector',columns='metric',values='p_holm');fig,ax=plt.subplots(figsize=(9,6));ax.imshow(-np.log10(z.clip(lower=1e-8)),cmap='Greens');ax.set(xticks=range(len(z.columns)),yticks=range(len(z.index)),xticklabels=z.columns,yticklabels=z.index,title='Paired Wilcoxon: Holm-adjusted p-values');ax.tick_params(axis='x',rotation=25)
@@ -124,6 +142,7 @@ def build(out):
     'lofo_workflow':['Choose outer held-out attack family F','Train on 5,000 records excluding every record of F','Fit preprocessing only on this training subset','Evaluate up to 3,000 F records and 3,000 disjoint normals','Separately train all-family seen control on 5,000 records','Evaluate control on disjoint family records; retain both recalls'],
     'nested_family_aware_tuning':['Remove outer family completely from available pool','Within reduced pool, ID scores disjoint validation F1','FA rotates over remaining three inner families','Fit preprocessing afresh for every inner training subset','Mean inner balanced accuracy selects C and bandwidth','Train selected setting outside outer family','Evaluate outer-family recall and FPR on unseen normals'],
     'threshold_calibration_recalibration':['Fit classifier only on labelled training records','E3: quantile on hold-out normal scores → transfer unchanged','E8: sample m target normals → set quantile threshold','Remove every calibration record from target evaluation','Evaluate remaining target normals and all target attacks','Repeat 50 independently seeded draws; report distribution','Matched-FPR test-label thresholds are analysis only, not deployment']}
+    diagrams['deployment_procedure']=['Select settings using nested family-aware evidence where it helps','Train with training-only preprocessing','Collect clean representative target normals','Recalibrate threshold from normal score quantile (tested in E8)','Verify FPR on a second disjoint sample (deployment recommendation)','Monitor confirmed-normal traffic and repeat if needed (not evaluated)']
     for name,nodes in diagrams.items():diagram(name,nodes,ROOT/'diagrams'/name)
     inventory=[{'path':str(p.relative_to(ROOT)).replace('\\','/'),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for base in [out,figs,ROOT/'diagrams'] for p in base.rglob('*') if p.is_file() and p.name!='inventory.json']
     (out/'inventory.json').write_text(json.dumps(inventory,indent=2));print(f'Built {len(inventory)} evidence artifacts',flush=True)

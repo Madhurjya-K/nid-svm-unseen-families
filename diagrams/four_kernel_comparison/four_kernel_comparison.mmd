@@ -1,0 +1,7 @@
+flowchart TD
+  N0["Same training and evaluation records across kernels"] --> N1
+  N1["Linear: dot product, primal LinearSVC"] --> N2
+  N2["RBF: exp(−gamma × squared distance)"] --> N3
+  N3["Polynomial: (gamma × dot product + 1)^3"] --> N4
+  N4["Sigmoid: tanh(gamma × dot product), may be indefinite"] --> N5
+  N5["Compare protocol gap, family recall, FPR and AUC"]

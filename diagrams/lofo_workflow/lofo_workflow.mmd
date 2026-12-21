@@ -1,0 +1,7 @@
+flowchart TD
+  N0["Choose outer held-out attack family F"] --> N1
+  N1["Train on 5,000 records excluding every record of F"] --> N2
+  N2["Fit preprocessing only on this training subset"] --> N3
+  N3["Evaluate up to 3,000 F records and 3,000 disjoint normals"] --> N4
+  N4["Separately train all-family seen control on 5,000 records"] --> N5
+  N5["Evaluate control on disjoint family records; retain both recalls"]

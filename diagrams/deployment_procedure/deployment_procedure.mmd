@@ -1,0 +1,7 @@
+flowchart TD
+  N0["Select settings using nested family-aware evidence where it helps"] --> N1
+  N1["Train with training-only preprocessing"] --> N2
+  N2["Collect clean representative target normals"] --> N3
+  N3["Recalibrate threshold from normal score quantile (tested in E8)"] --> N4
+  N4["Verify FPR on a second disjoint sample (deployment recommendation)"] --> N5
+  N5["Monitor confirmed-normal traffic and repeat if needed (not evaluated)"]

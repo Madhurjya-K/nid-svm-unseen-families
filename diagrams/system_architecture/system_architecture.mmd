@@ -1,0 +1,7 @@
+flowchart TD
+  N0["Raw public files + SHA-256 metadata"] --> N1
+  N1["Validated pandas records: 41 features + binary label + family"] --> N2
+  N2["Seed-controlled sampling and split assertions"] --> N3
+  N3["Training-only ColumnTransformer → model factories"] --> N4
+  N4["Experiment runners → raw decision values + metrics + logs"] --> N5
+  N5["Result builder → CSV / Markdown tables + PNG / PDF / SVG"]

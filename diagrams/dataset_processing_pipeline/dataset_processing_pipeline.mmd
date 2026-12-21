@@ -1,0 +1,7 @@
+flowchart TD
+  N0["43 raw columns: 41 features + label + difficulty"] --> N1
+  N1["Exclude difficulty, label, family, y from model inputs"] --> N2
+  N2["Map 39 attack types to four analysis families"] --> N3
+  N3["Categorical: protocol / service / flag → one-hot, unknown = zero"] --> N4
+  N4["Numeric: 38 features → training-subset z-score"] --> N5
+  N5["Concatenate numeric and categorical features"]

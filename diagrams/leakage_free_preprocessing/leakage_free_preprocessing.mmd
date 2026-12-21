@@ -1,0 +1,6 @@
+flowchart TD
+  N0["Choose training indices before fitting transformations"] --> N1
+  N1["Fit encoder categories only on training subset"] --> N2
+  N2["Fit numeric mean and standard deviation only on training subset"] --> N3
+  N3["Transform validation, held-out family, normals, or official test"] --> N4
+  N4["Never refit on an evaluation partition"]

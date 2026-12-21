@@ -1,0 +1,6 @@
+flowchart TD
+  N0["Encoded and standardised input x"] --> N1
+  N1["Linear primal squared-hinge OR kernel support-vector expansion"] --> N2
+  N2["Decision value f(x), attack scores oriented upward"] --> N3
+  N3["Strict decision: attack iff f(x) > threshold"] --> N4
+  N4["Evaluate ranking separately from threshold-dependent metrics"]

@@ -1,0 +1,1261 @@
+{
+ "config": {
+  "n_train": 8000,
+  "seeds": 3,
+  "lofo_n": 5000,
+  "lofo_seeds": 2
+ },
+ "data": {
+  "train_rows": 125973,
+  "test_rows": 22544,
+  "train_family_counts": {
+   "Normal": 67343,
+   "DoS": 45927,
+   "Probe": 11656,
+   "R2L": 995,
+   "U2R": 52
+  },
+  "test_family_counts": {
+   "Normal": 9711,
+   "DoS": 7460,
+   "R2L": 2885,
+   "Probe": 2421,
+   "U2R": 67
+  },
+  "novel_test_attack_types": [
+   "apache2",
+   "httptunnel",
+   "mailbomb",
+   "mscan",
+   "named",
+   "processtable",
+   "ps",
+   "saint",
+   "sendmail",
+   "snmpgetattack",
+   "snmpguess",
+   "sqlattack",
+   "udpstorm",
+   "worm",
+   "xlock",
+   "xsnoop",
+   "xterm"
+  ],
+  "novel_test_rows": 3750,
+  "test_attack_rows": 12833
+ },
+ "C_sweep_val_f1": {
+  "linear": {
+   "0.1": 0.9743,
+   "1": 0.9762,
+   "10": 0.9756
+  },
+  "rbf": {
+   "0.1": 0.9691,
+   "1": 0.9868,
+   "10": 0.9922
+  },
+  "poly": {
+   "0.1": 0.9763,
+   "1": 0.9901,
+   "10": 0.9925
+  },
+  "sigmoid": {
+   "0.1": 0.8862,
+   "1": 0.8639,
+   "10": 0.858
+  }
+ },
+ "chosen_C": {
+  "linear": 1,
+  "rbf": 10,
+  "poly": 10,
+  "sigmoid": 0.1
+ },
+ "nystroem_full_train": {
+  "fit_s": 18.97,
+  "official": {
+   "acc": 0.7885911994322214,
+   "detection_rate": 0.6570560274292839,
+   "fpr": 0.03758624240551951,
+   "precision": 0.958508582471297,
+   "f1": 0.779657882570504,
+   "auc": 0.8563929415480247
+  },
+  "family_recall": {
+   "DoS": 0.8349865951742628,
+   "Probe": 0.8104089219330854,
+   "R2L": 0.08249566724436742,
+   "U2R": 0.04477611940298507
+  },
+  "novel_attack_recall": 0.3994666666666667
+ },
+ "runs": [
+  {
+   "seed": 0,
+   "kernel": "linear",
+   "fit_s": 0.25,
+   "predict_s_per_1k": 0.0,
+   "in_dist": {
+    "acc": 0.9723333333333334,
+    "detection_rate": 0.9616899391335482,
+    "fpr": 0.018397256002494543,
+    "precision": 0.9785063752276867,
+    "f1": 0.9700252798844349,
+    "auc": 0.9959100834629224
+   },
+   "official": {
+    "acc": 0.7433907026259758,
+    "detection_rate": 0.607106678095535,
+    "fpr": 0.07651117289671507,
+    "precision": 0.9129364893367705,
+    "f1": 0.7292553938316094,
+    "auc": 0.7970200799521667
+   },
+   "family_recall": {
+    "DoS": 0.8156836461126006,
+    "Probe": 0.6935150764147047,
+    "R2L": 0.005545927209705373,
+    "U2R": 0.16417910447761194
+   },
+   "known_attack_recall": 0.7076956952548717,
+   "novel_attack_recall": 0.36346666666666666,
+   "normal_specificity": 0.923488827103285,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.7708481192334989,
+     "detection_rate": 0.666952388373724,
+     "fpr": 0.09185459787869427,
+     "precision": 0.9056184530737488,
+     "f1": 0.7681744749596122,
+     "auc": 0.7970200799521667,
+     "thr": -0.551,
+     "R2L_recall": 0.12963604852686308,
+     "U2R_recall": 0.3283582089552239,
+     "novel_recall": 0.44666666666666666
+    },
+    "fpr1": {
+     "acc": 0.7338094393186657,
+     "detection_rate": 0.5856775500662355,
+     "fpr": 0.07043558850787766,
+     "precision": 0.9165853658536586,
+     "f1": 0.7146864451100651,
+     "auc": 0.7970200799521667,
+     "thr": 0.378,
+     "R2L_recall": 0.0017331022530329288,
+     "U2R_recall": 0.14925373134328357,
+     "novel_recall": 0.31626666666666664
+    }
+   }
+  },
+  {
+   "seed": 0,
+   "kernel": "rbf",
+   "fit_s": 0.63,
+   "predict_s_per_1k": 0.094,
+   "in_dist": {
+    "acc": 0.9926666666666667,
+    "detection_rate": 0.9921231650554959,
+    "fpr": 0.006859993763642033,
+    "precision": 0.9921231650554959,
+    "f1": 0.9921231650554959,
+    "auc": 0.9988468989749085
+   },
+   "official": {
+    "acc": 0.7720457771469127,
+    "detection_rate": 0.6253409179459207,
+    "fpr": 0.03408505818144372,
+    "precision": 0.9603877453326951,
+    "f1": 0.7574684978054652,
+    "auc": 0.8866541899836147
+   },
+   "family_recall": {
+    "DoS": 0.8253351206434316,
+    "Probe": 0.6555142503097894,
+    "R2L": 0.09358752166377816,
+    "U2R": 0.16417910447761194
+   },
+   "known_attack_recall": 0.7516239128041396,
+   "novel_attack_recall": 0.3194666666666667,
+   "normal_specificity": 0.9659149418185563,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.8426188786373314,
+     "detection_rate": 0.8024624016208213,
+     "fpr": 0.10431469467614046,
+     "precision": 0.9104411634691892,
+     "f1": 0.8530483764082173,
+     "auc": 0.8866541899836147,
+     "thr": -1.031,
+     "R2L_recall": 0.41767764298093585,
+     "U2R_recall": 0.7164179104477612,
+     "novel_recall": 0.6493333333333333
+    },
+    "fpr1": {
+     "acc": 0.7901880766501065,
+     "detection_rate": 0.6610301566274449,
+     "fpr": 0.03913088250437648,
+     "precision": 0.95712512693219,
+     "f1": 0.7819874631268438,
+     "auc": 0.8866541899836147,
+     "thr": -0.21,
+     "R2L_recall": 0.11819757365684576,
+     "U2R_recall": 0.1791044776119403,
+     "novel_recall": 0.41546666666666665
+    }
+   }
+  },
+  {
+   "seed": 0,
+   "kernel": "poly",
+   "fit_s": 0.84,
+   "predict_s_per_1k": 0.018,
+   "in_dist": {
+    "acc": 0.9931666666666666,
+    "detection_rate": 0.99140708915145,
+    "fpr": 0.005300904271905207,
+    "precision": 0.9938980617372577,
+    "f1": 0.9926510127262951,
+    "auc": 0.997611517322863
+   },
+   "official": {
+    "acc": 0.7933818310858765,
+    "detection_rate": 0.6643808930102081,
+    "fpr": 0.03614457831325301,
+    "precision": 0.9604596147347076,
+    "f1": 0.7854444956241363,
+    "auc": 0.8520851293250012
+   },
+   "family_recall": {
+    "DoS": 0.8438337801608579,
+    "Probe": 0.714580751755473,
+    "R2L": 0.16741767764298093,
+    "U2R": 0.26865671641791045
+   },
+   "known_attack_recall": 0.7820103490036332,
+   "novel_attack_recall": 0.3794666666666667,
+   "normal_specificity": 0.963855421686747,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.8235894251242015,
+     "detection_rate": 0.7434738564638043,
+     "fpr": 0.07053856451446813,
+     "precision": 0.9330138861725015,
+     "f1": 0.8275293811526954,
+     "auc": 0.8520851293250012,
+     "thr": -1.157,
+     "R2L_recall": 0.2759098786828423,
+     "U2R_recall": 0.3582089552238806,
+     "novel_recall": 0.5685333333333333
+    },
+    "fpr1": {
+     "acc": 0.8061568488289567,
+     "detection_rate": 0.6901737707472921,
+     "fpr": 0.04057254659664298,
+     "precision": 0.957410009728678,
+     "f1": 0.8021191813077341,
+     "auc": 0.8520851293250012,
+     "thr": -0.316,
+     "R2L_recall": 0.19618717504332756,
+     "U2R_recall": 0.26865671641791045,
+     "novel_recall": 0.4376
+    }
+   }
+  },
+  {
+   "seed": 0,
+   "kernel": "sigmoid",
+   "fit_s": 2.25,
+   "predict_s_per_1k": 0.158,
+   "in_dist": {
+    "acc": 0.8898333333333334,
+    "detection_rate": 0.9033297529538131,
+    "fpr": 0.12192079825381977,
+    "precision": 0.8658201784488675,
+    "f1": 0.8841773260907658,
+    "auc": 0.8909608646767259
+   },
+   "official": {
+    "acc": 0.7698278921220724,
+    "detection_rate": 0.6631341073794125,
+    "fpr": 0.08917722170734219,
+    "precision": 0.9076365187713311,
+    "f1": 0.7663559818091764,
+    "auc": 0.8390414804253747
+   },
+   "family_recall": {
+    "DoS": 0.8184986595174263,
+    "Probe": 0.7253201156546881,
+    "R2L": 0.21975736568457538,
+    "U2R": 0.208955223880597
+   },
+   "known_attack_recall": 0.7161730705713971,
+   "novel_attack_recall": 0.5346666666666666,
+   "normal_specificity": 0.9108227782926578,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.46575585521646556,
+     "detection_rate": 0.09249590898464895,
+     "fpr": 0.04098445062300484,
+     "precision": 0.7488958990536277,
+     "f1": 0.16465529199611595,
+     "auc": 0.8390414804253747,
+     "thr": 3.591,
+     "R2L_recall": 0.0027729636048526864,
+     "U2R_recall": 0.0,
+     "novel_recall": 0.07146666666666666
+    },
+    "fpr1": {
+     "acc": 0.43142299503193754,
+     "detection_rate": 0.0011688615288708798,
+     "fpr": 0.0,
+     "precision": 1.0,
+     "f1": 0.0023349937733499375,
+     "auc": 0.8390414804253747,
+     "thr": 6.94,
+     "R2L_recall": 0.0003466204506065858,
+     "U2R_recall": 0.0,
+     "novel_recall": 0.0013333333333333333
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "kernel": "linear",
+   "fit_s": 1.76,
+   "predict_s_per_1k": 0.0,
+   "in_dist": {
+    "acc": 0.9726666666666667,
+    "detection_rate": 0.9709989258861439,
+    "fpr": 0.025880885562831305,
+    "precision": 0.970304114490161,
+    "f1": 0.9706513958482462,
+    "auc": 0.9946395902000535
+   },
+   "official": {
+    "acc": 0.7504435770049681,
+    "detection_rate": 0.6172368113457493,
+    "fpr": 0.07352486870559159,
+    "precision": 0.9173132599884192,
+    "f1": 0.737935531954537,
+    "auc": 0.7889985194581121
+   },
+   "family_recall": {
+    "DoS": 0.8202412868632708,
+    "Probe": 0.7277984304006608,
+    "R2L": 0.012478336221837088,
+    "U2R": 0.05970149253731343
+   },
+   "known_attack_recall": 0.7126500055047892,
+   "novel_attack_recall": 0.38613333333333333,
+   "normal_specificity": 0.9264751312944084,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.7752395315826828,
+     "detection_rate": 0.67232915140653,
+     "fpr": 0.08876531768098034,
+     "precision": 0.9091675447839831,
+     "f1": 0.7730143797876629,
+     "auc": 0.7889985194581121,
+     "thr": -0.517,
+     "R2L_recall": 0.09809358752166378,
+     "U2R_recall": 0.14925373134328357,
+     "novel_recall": 0.46266666666666667
+    },
+    "fpr1": {
+     "acc": 0.7378903477643719,
+     "detection_rate": 0.5913660095067405,
+     "fpr": 0.06847904438265884,
+     "precision": 0.9194330021807608,
+     "f1": 0.719779959216579,
+     "auc": 0.7889985194581121,
+     "thr": 0.511,
+     "R2L_recall": 0.0038128249566724438,
+     "U2R_recall": 0.029850746268656716,
+     "novel_recall": 0.3317333333333333
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "kernel": "rbf",
+   "fit_s": 0.51,
+   "predict_s_per_1k": 0.079,
+   "in_dist": {
+    "acc": 0.9911666666666666,
+    "detection_rate": 0.9921231650554959,
+    "fpr": 0.00966635484876832,
+    "precision": 0.9889364739471805,
+    "f1": 0.9905272564789992,
+    "auc": 0.9986312612124101
+   },
+   "official": {
+    "acc": 0.7877040454222853,
+    "detection_rate": 0.6516792643964778,
+    "fpr": 0.03254041808258676,
+    "precision": 0.9635902753773476,
+    "f1": 0.7775195239866122,
+    "auc": 0.8852381555465378
+   },
+   "family_recall": {
+    "DoS": 0.8375335120643431,
+    "Probe": 0.7637339942172656,
+    "R2L": 0.09081455805892548,
+    "U2R": 0.05970149253731343
+   },
+   "known_attack_recall": 0.7495320929208411,
+   "novel_attack_recall": 0.4146666666666667,
+   "normal_specificity": 0.9674595819174132,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.8356990773598296,
+     "detection_rate": 0.7871892776435752,
+     "fpr": 0.10019565441252189,
+     "precision": 0.9121444695259594,
+     "f1": 0.8450727789861134,
+     "auc": 0.8852381555465378,
+     "thr": -1.0,
+     "R2L_recall": 0.35008665511265163,
+     "U2R_recall": 0.7611940298507462,
+     "novel_recall": 0.6869333333333333
+    },
+    "fpr1": {
+     "acc": 0.7919623846699787,
+     "detection_rate": 0.6603288397101224,
+     "fpr": 0.03408505818144372,
+     "precision": 0.9624077228847245,
+     "f1": 0.7832516868472132,
+     "auc": 0.8852381555465378,
+     "thr": -0.058,
+     "R2L_recall": 0.09844020797227036,
+     "U2R_recall": 0.07462686567164178,
+     "novel_recall": 0.4378666666666667
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "kernel": "poly",
+   "fit_s": 0.72,
+   "predict_s_per_1k": 0.014,
+   "in_dist": {
+    "acc": 0.991,
+    "detection_rate": 0.9899749373433584,
+    "fpr": 0.008107265357031494,
+    "precision": 0.9906843425295593,
+    "f1": 0.9903295128939829,
+    "auc": 0.9966826505436829
+   },
+   "official": {
+    "acc": 0.809971611071682,
+    "detection_rate": 0.6929011143146575,
+    "fpr": 0.035320770260529294,
+    "precision": 0.96285868976719,
+    "f1": 0.8058727569331159,
+    "auc": 0.8656990179918174
+   },
+   "family_recall": {
+    "DoS": 0.8656836461126005,
+    "Probe": 0.8033870301528294,
+    "R2L": 0.1632582322357019,
+    "U2R": 0.26865671641791045
+   },
+   "known_attack_recall": 0.7733127821204447,
+   "novel_attack_recall": 0.4981333333333333,
+   "normal_specificity": 0.9646792297394707,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.8227466288147622,
+     "detection_rate": 0.7603054624795449,
+     "fpr": 0.09473792606322727,
+     "precision": 0.9138334738222347,
+     "f1": 0.8300297745640153,
+     "auc": 0.8656990179918174,
+     "thr": -1.035,
+     "R2L_recall": 0.2367417677642981,
+     "U2R_recall": 0.5970149253731343,
+     "novel_recall": 0.6658666666666667
+    },
+    "fpr1": {
+     "acc": 0.8093506032647267,
+     "detection_rate": 0.7013948414244526,
+     "fpr": 0.04798681907115642,
+     "precision": 0.9507763811133411,
+     "f1": 0.8072645739910315,
+     "auc": 0.8656990179918174,
+     "thr": -0.14,
+     "R2L_recall": 0.1760831889081456,
+     "U2R_recall": 0.31343283582089554,
+     "novel_recall": 0.5149333333333334
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "kernel": "sigmoid",
+   "fit_s": 1.95,
+   "predict_s_per_1k": 0.153,
+   "in_dist": {
+    "acc": 0.8983333333333333,
+    "detection_rate": 0.916577157178661,
+    "fpr": 0.11755534767695666,
+    "precision": 0.8716377255703098,
+    "f1": 0.893542757417103,
+    "auc": 0.9000981450463432
+   },
+   "official": {
+    "acc": 0.7549680624556423,
+    "detection_rate": 0.6373412296423284,
+    "fpr": 0.08958912573370405,
+    "precision": 0.903856779754669,
+    "f1": 0.7475550680924961,
+    "auc": 0.82746434691486
+   },
+   "family_recall": {
+    "DoS": 0.7894101876675603,
+    "Probe": 0.7224287484510533,
+    "R2L": 0.1826689774696707,
+    "U2R": 0.208955223880597
+   },
+   "known_attack_recall": 0.6996587030716723,
+   "novel_attack_recall": 0.4864,
+   "normal_specificity": 0.910410874266296,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.46575585521646556,
+     "detection_rate": 0.0917166679654017,
+     "fpr": 0.03995469055710019,
+     "precision": 0.7520766773162939,
+     "f1": 0.16349492985136824,
+     "auc": 0.82746434691486,
+     "thr": 3.544,
+     "R2L_recall": 0.0034662045060658577,
+     "U2R_recall": 0.014925373134328358,
+     "novel_recall": 0.06746666666666666
+    },
+    "fpr1": {
+     "acc": 0.43142299503193754,
+     "detection_rate": 0.001246785630795605,
+     "fpr": 0.00010297600659046442,
+     "precision": 0.9411764705882353,
+     "f1": 0.0024902723735408558,
+     "auc": 0.82746434691486,
+     "thr": 7.092,
+     "R2L_recall": 0.0003466204506065858,
+     "U2R_recall": 0.0,
+     "novel_recall": 0.0013333333333333333
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "kernel": "linear",
+   "fit_s": 0.24,
+   "predict_s_per_1k": 0.0,
+   "in_dist": {
+    "acc": 0.9725,
+    "detection_rate": 0.9606158252774795,
+    "fpr": 0.017149984409105083,
+    "precision": 0.9799123447772097,
+    "f1": 0.9701681431929128,
+    "auc": 0.9954644060371428
+   },
+   "official": {
+    "acc": 0.752971965933286,
+    "detection_rate": 0.62269149848048,
+    "fpr": 0.07486355679126763,
+    "precision": 0.9166093140628585,
+    "f1": 0.7415897174145051,
+    "auc": 0.8175802150231779
+   },
+   "family_recall": {
+    "DoS": 0.8231903485254691,
+    "Probe": 0.7509293680297398,
+    "R2L": 0.009705372616984401,
+    "U2R": 0.05970149253731343
+   },
+   "known_attack_recall": 0.7120995265881317,
+   "novel_attack_recall": 0.40613333333333335,
+   "normal_specificity": 0.9251364432087323,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.7680535841022001,
+     "detection_rate": 0.6625107145640147,
+     "fpr": 0.09247245391823705,
+     "precision": 0.904468085106383,
+     "f1": 0.764809067602213,
+     "auc": 0.8175802150231779,
+     "thr": -0.476,
+     "R2L_recall": 0.08942807625649914,
+     "U2R_recall": 0.16417910447761194,
+     "novel_recall": 0.47386666666666666
+    },
+    "fpr1": {
+     "acc": 0.7488023420865862,
+     "detection_rate": 0.6117821242110185,
+     "fpr": 0.07012666048810627,
+     "precision": 0.920182841068917,
+     "f1": 0.7349403229581091,
+     "auc": 0.8175802150231779,
+     "thr": 0.283,
+     "R2L_recall": 0.0038128249566724438,
+     "U2R_recall": 0.04477611940298507,
+     "novel_recall": 0.3864
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "kernel": "rbf",
+   "fit_s": 0.63,
+   "predict_s_per_1k": 0.108,
+   "in_dist": {
+    "acc": 0.9916666666666667,
+    "detection_rate": 0.9910490511994271,
+    "fpr": 0.0077954474586841285,
+    "precision": 0.9910490511994271,
+    "f1": 0.9910490511994271,
+    "auc": 0.9983800652685212
+   },
+   "official": {
+    "acc": 0.763972675656494,
+    "detection_rate": 0.6099119457648251,
+    "fpr": 0.03243744207599629,
+    "precision": 0.9613117170228445,
+    "f1": 0.7463170441001192,
+    "auc": 0.9023392821817253
+   },
+   "family_recall": {
+    "DoS": 0.7827077747989276,
+    "Probe": 0.7017761255679471,
+    "R2L": 0.09844020797227036,
+    "U2R": 0.07462686567164178
+   },
+   "known_attack_recall": 0.7532753495541121,
+   "novel_attack_recall": 0.26266666666666666,
+   "normal_specificity": 0.9675625579240037,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.8562810503903477,
+     "detection_rate": 0.8219434271020026,
+     "fpr": 0.09834208629389353,
+     "precision": 0.9169781796053204,
+     "f1": 0.8668639053254438,
+     "auc": 0.9023392821817253,
+     "thr": -0.992,
+     "R2L_recall": 0.5157712305025997,
+     "U2R_recall": 0.7761194029850746,
+     "novel_recall": 0.6434666666666666
+    },
+    "fpr1": {
+     "acc": 0.7723119233498935,
+     "detection_rate": 0.6263539312709421,
+     "fpr": 0.03480589022757698,
+     "precision": 0.9596466093600764,
+     "f1": 0.7579801027865529,
+     "auc": 0.9023392821817253,
+     "thr": -0.117,
+     "R2L_recall": 0.11646447140381283,
+     "U2R_recall": 0.08955223880597014,
+     "novel_recall": 0.3072
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "kernel": "poly",
+   "fit_s": 0.86,
+   "predict_s_per_1k": 0.02,
+   "in_dist": {
+    "acc": 0.9925,
+    "detection_rate": 0.9921231650554959,
+    "fpr": 0.007171811661989398,
+    "precision": 0.9917680744452398,
+    "f1": 0.9919455879720781,
+    "auc": 0.9976486943225585
+   },
+   "official": {
+    "acc": 0.7681866572036906,
+    "detection_rate": 0.6210550923400607,
+    "fpr": 0.03738029039233858,
+    "precision": 0.9564382575303012,
+    "f1": 0.753094585656241,
+    "auc": 0.8482012816705284
+   },
+   "family_recall": {
+    "DoS": 0.781769436997319,
+    "Probe": 0.7447335811648079,
+    "R2L": 0.10675909878682842,
+    "U2R": 0.40298507462686567
+   },
+   "known_attack_recall": 0.7630738742706155,
+   "novel_attack_recall": 0.2770666666666667,
+   "normal_specificity": 0.9626197096076614,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.825541163946061,
+     "detection_rate": 0.7381750175329229,
+     "fpr": 0.059005251776336115,
+     "precision": 0.9429623730838145,
+     "f1": 0.8280956335504175,
+     "auc": 0.8482012816705284,
+     "thr": -1.082,
+     "R2L_recall": 0.21143847487001732,
+     "U2R_recall": 0.6268656716417911,
+     "novel_recall": 0.6013333333333334
+    },
+    "fpr1": {
+     "acc": 0.7791430092264017,
+     "detection_rate": 0.6421725239616614,
+     "fpr": 0.03985171455050973,
+     "precision": 0.9551460361613352,
+     "f1": 0.7679977633847445,
+     "auc": 0.8482012816705284,
+     "thr": -0.243,
+     "R2L_recall": 0.13032928942807626,
+     "U2R_recall": 0.43283582089552236,
+     "novel_recall": 0.33466666666666667
+    }
+   }
+  },
+  {
+   "seed": 2,
+   "kernel": "sigmoid",
+   "fit_s": 2.3,
+   "predict_s_per_1k": 0.168,
+   "in_dist": {
+    "acc": 0.8888333333333334,
+    "detection_rate": 0.8983172216254923,
+    "fpr": 0.11942625506704085,
+    "precision": 0.8675656984785616,
+    "f1": 0.8826737027264733,
+    "auc": 0.8892415679941089
+   },
+   "official": {
+    "acc": 0.7600248403122782,
+    "detection_rate": 0.6461466531598223,
+    "fpr": 0.08948614972711358,
+    "precision": 0.9051413601135248,
+    "f1": 0.754023824679458,
+    "auc": 0.8402464192647445
+   },
+   "family_recall": {
+    "DoS": 0.8024128686327078,
+    "Probe": 0.7187112763320942,
+    "R2L": 0.19133448873483536,
+    "U2R": 0.208955223880597
+   },
+   "known_attack_recall": 0.7030716723549488,
+   "novel_attack_recall": 0.5082666666666666,
+   "normal_specificity": 0.9105138502728864,
+   "threshold": {
+    "fpr5": {
+     "acc": 0.4580819730305181,
+     "detection_rate": 0.065534169718694,
+     "fpr": 0.023169601482854494,
+     "precision": 0.7889305816135085,
+     "f1": 0.121015900424491,
+     "auc": 0.8402464192647445,
+     "thr": 3.845,
+     "R2L_recall": 0.0024263431542461003,
+     "U2R_recall": 0.0,
+     "novel_recall": 0.0464
+    },
+    "fpr1": {
+     "acc": 0.43426188786373315,
+     "detection_rate": 0.0067014727655263775,
+     "fpr": 0.000720832046133251,
+     "precision": 0.9247311827956989,
+     "f1": 0.013306514002785085,
+     "auc": 0.8402464192647445,
+     "thr": 6.638,
+     "R2L_recall": 0.0,
+     "U2R_recall": 0.0,
+     "novel_recall": 0.0013333333333333333
+    }
+   }
+  }
+ ],
+ "lofo": [
+  {
+   "seed": 0,
+   "family": "DoS",
+   "kernel": "linear",
+   "n_held": 3000,
+   "unseen_recall": 0.728,
+   "normal_fpr": 0.007333333333333333
+  },
+  {
+   "seed": 0,
+   "family": "DoS",
+   "kernel": "rbf",
+   "n_held": 3000,
+   "unseen_recall": 0.914,
+   "normal_fpr": 0.007333333333333333
+  },
+  {
+   "seed": 0,
+   "family": "DoS",
+   "kernel": "poly",
+   "n_held": 3000,
+   "unseen_recall": 0.278,
+   "normal_fpr": 0.008
+  },
+  {
+   "seed": 0,
+   "family": "DoS",
+   "kernel": "sigmoid",
+   "n_held": 3000,
+   "unseen_recall": 0.7763333333333333,
+   "normal_fpr": 0.098
+  },
+  {
+   "seed": 0,
+   "family": "DoS",
+   "kernel": "linear",
+   "control_seen_recall": 0.983,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 0,
+   "family": "DoS",
+   "kernel": "rbf",
+   "control_seen_recall": 0.9976666666666667,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 0,
+   "family": "DoS",
+   "kernel": "poly",
+   "control_seen_recall": 0.9983333333333333,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 0,
+   "family": "DoS",
+   "kernel": "sigmoid",
+   "control_seen_recall": 0.9696666666666667,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 0,
+   "family": "Probe",
+   "kernel": "linear",
+   "n_held": 3000,
+   "unseen_recall": 0.25366666666666665,
+   "normal_fpr": 0.01633333333333333
+  },
+  {
+   "seed": 0,
+   "family": "Probe",
+   "kernel": "rbf",
+   "n_held": 3000,
+   "unseen_recall": 0.10233333333333333,
+   "normal_fpr": 0.006666666666666667
+  },
+  {
+   "seed": 0,
+   "family": "Probe",
+   "kernel": "poly",
+   "n_held": 3000,
+   "unseen_recall": 0.33466666666666667,
+   "normal_fpr": 0.009333333333333334
+  },
+  {
+   "seed": 0,
+   "family": "Probe",
+   "kernel": "sigmoid",
+   "n_held": 3000,
+   "unseen_recall": 0.2876666666666667,
+   "normal_fpr": 0.042
+  },
+  {
+   "seed": 0,
+   "family": "Probe",
+   "kernel": "linear",
+   "control_seen_recall": 0.954,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 0,
+   "family": "Probe",
+   "kernel": "rbf",
+   "control_seen_recall": 0.9826666666666667,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 0,
+   "family": "Probe",
+   "kernel": "poly",
+   "control_seen_recall": 0.983,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 0,
+   "family": "Probe",
+   "kernel": "sigmoid",
+   "control_seen_recall": 0.7,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 0,
+   "family": "R2L",
+   "kernel": "linear",
+   "n_held": 995,
+   "unseen_recall": 0.06432160804020101,
+   "normal_fpr": 0.019666666666666666
+  },
+  {
+   "seed": 0,
+   "family": "R2L",
+   "kernel": "rbf",
+   "n_held": 995,
+   "unseen_recall": 0.004020100502512563,
+   "normal_fpr": 0.01
+  },
+  {
+   "seed": 0,
+   "family": "R2L",
+   "kernel": "poly",
+   "n_held": 995,
+   "unseen_recall": 0.011055276381909548,
+   "normal_fpr": 0.010333333333333333
+  },
+  {
+   "seed": 0,
+   "family": "R2L",
+   "kernel": "sigmoid",
+   "n_held": 995,
+   "unseen_recall": 0.1748743718592965,
+   "normal_fpr": 0.11733333333333333
+  },
+  {
+   "seed": 0,
+   "family": "R2L",
+   "kernel": "linear",
+   "control_seen_recall": 0.13561076604554864,
+   "n_ctrl": 966
+  },
+  {
+   "seed": 0,
+   "family": "R2L",
+   "kernel": "rbf",
+   "control_seen_recall": 0.6904761904761905,
+   "n_ctrl": 966
+  },
+  {
+   "seed": 0,
+   "family": "R2L",
+   "kernel": "poly",
+   "control_seen_recall": 0.6697722567287785,
+   "n_ctrl": 966
+  },
+  {
+   "seed": 0,
+   "family": "R2L",
+   "kernel": "sigmoid",
+   "control_seen_recall": 0.19461697722567287,
+   "n_ctrl": 966
+  },
+  {
+   "seed": 0,
+   "family": "U2R",
+   "kernel": "linear",
+   "n_held": 52,
+   "unseen_recall": 0.25,
+   "normal_fpr": 0.023333333333333334
+  },
+  {
+   "seed": 0,
+   "family": "U2R",
+   "kernel": "rbf",
+   "n_held": 52,
+   "unseen_recall": 0.038461538461538464,
+   "normal_fpr": 0.010333333333333333
+  },
+  {
+   "seed": 0,
+   "family": "U2R",
+   "kernel": "poly",
+   "n_held": 52,
+   "unseen_recall": 0.3269230769230769,
+   "normal_fpr": 0.011
+  },
+  {
+   "seed": 0,
+   "family": "U2R",
+   "kernel": "sigmoid",
+   "n_held": 52,
+   "unseen_recall": 0.4423076923076923,
+   "normal_fpr": 0.125
+  },
+  {
+   "seed": 0,
+   "family": "U2R",
+   "kernel": "linear",
+   "control_seen_recall": 0.3,
+   "n_ctrl": 50
+  },
+  {
+   "seed": 0,
+   "family": "U2R",
+   "kernel": "rbf",
+   "control_seen_recall": 0.28,
+   "n_ctrl": 50
+  },
+  {
+   "seed": 0,
+   "family": "U2R",
+   "kernel": "poly",
+   "control_seen_recall": 0.5,
+   "n_ctrl": 50
+  },
+  {
+   "seed": 0,
+   "family": "U2R",
+   "kernel": "sigmoid",
+   "control_seen_recall": 0.18,
+   "n_ctrl": 50
+  },
+  {
+   "seed": 1,
+   "family": "DoS",
+   "kernel": "linear",
+   "n_held": 3000,
+   "unseen_recall": 0.7376666666666667,
+   "normal_fpr": 0.007666666666666666
+  },
+  {
+   "seed": 1,
+   "family": "DoS",
+   "kernel": "rbf",
+   "n_held": 3000,
+   "unseen_recall": 0.9133333333333333,
+   "normal_fpr": 0.004333333333333333
+  },
+  {
+   "seed": 1,
+   "family": "DoS",
+   "kernel": "poly",
+   "n_held": 3000,
+   "unseen_recall": 0.928,
+   "normal_fpr": 0.004333333333333333
+  },
+  {
+   "seed": 1,
+   "family": "DoS",
+   "kernel": "sigmoid",
+   "n_held": 3000,
+   "unseen_recall": 0.782,
+   "normal_fpr": 0.09666666666666666
+  },
+  {
+   "seed": 1,
+   "family": "DoS",
+   "kernel": "linear",
+   "control_seen_recall": 0.982,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 1,
+   "family": "DoS",
+   "kernel": "rbf",
+   "control_seen_recall": 0.9993333333333333,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 1,
+   "family": "DoS",
+   "kernel": "poly",
+   "control_seen_recall": 0.9993333333333333,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 1,
+   "family": "DoS",
+   "kernel": "sigmoid",
+   "control_seen_recall": 0.9706666666666667,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 1,
+   "family": "Probe",
+   "kernel": "linear",
+   "n_held": 3000,
+   "unseen_recall": 0.321,
+   "normal_fpr": 0.01
+  },
+  {
+   "seed": 1,
+   "family": "Probe",
+   "kernel": "rbf",
+   "n_held": 3000,
+   "unseen_recall": 0.097,
+   "normal_fpr": 0.006
+  },
+  {
+   "seed": 1,
+   "family": "Probe",
+   "kernel": "poly",
+   "n_held": 3000,
+   "unseen_recall": 0.423,
+   "normal_fpr": 0.008
+  },
+  {
+   "seed": 1,
+   "family": "Probe",
+   "kernel": "sigmoid",
+   "n_held": 3000,
+   "unseen_recall": 0.27366666666666667,
+   "normal_fpr": 0.051666666666666666
+  },
+  {
+   "seed": 1,
+   "family": "Probe",
+   "kernel": "linear",
+   "control_seen_recall": 0.9506666666666667,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 1,
+   "family": "Probe",
+   "kernel": "rbf",
+   "control_seen_recall": 0.986,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 1,
+   "family": "Probe",
+   "kernel": "poly",
+   "control_seen_recall": 0.9893333333333333,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 1,
+   "family": "Probe",
+   "kernel": "sigmoid",
+   "control_seen_recall": 0.728,
+   "n_ctrl": 3000
+  },
+  {
+   "seed": 1,
+   "family": "R2L",
+   "kernel": "linear",
+   "n_held": 995,
+   "unseen_recall": 0.07839195979899498,
+   "normal_fpr": 0.014
+  },
+  {
+   "seed": 1,
+   "family": "R2L",
+   "kernel": "rbf",
+   "n_held": 995,
+   "unseen_recall": 0.008040201005025126,
+   "normal_fpr": 0.007666666666666666
+  },
+  {
+   "seed": 1,
+   "family": "R2L",
+   "kernel": "poly",
+   "n_held": 995,
+   "unseen_recall": 0.010050251256281407,
+   "normal_fpr": 0.005
+  },
+  {
+   "seed": 1,
+   "family": "R2L",
+   "kernel": "sigmoid",
+   "n_held": 995,
+   "unseen_recall": 0.1628140703517588,
+   "normal_fpr": 0.09866666666666667
+  },
+  {
+   "seed": 1,
+   "family": "R2L",
+   "kernel": "linear",
+   "control_seen_recall": 0.45215562565720296,
+   "n_ctrl": 951
+  },
+  {
+   "seed": 1,
+   "family": "R2L",
+   "kernel": "rbf",
+   "control_seen_recall": 0.8233438485804416,
+   "n_ctrl": 951
+  },
+  {
+   "seed": 1,
+   "family": "R2L",
+   "kernel": "poly",
+   "control_seen_recall": 0.814931650893796,
+   "n_ctrl": 951
+  },
+  {
+   "seed": 1,
+   "family": "R2L",
+   "kernel": "sigmoid",
+   "control_seen_recall": 0.21661409043112514,
+   "n_ctrl": 951
+  },
+  {
+   "seed": 1,
+   "family": "U2R",
+   "kernel": "linear",
+   "n_held": 52,
+   "unseen_recall": 0.057692307692307696,
+   "normal_fpr": 0.021
+  },
+  {
+   "seed": 1,
+   "family": "U2R",
+   "kernel": "rbf",
+   "n_held": 52,
+   "unseen_recall": 0.057692307692307696,
+   "normal_fpr": 0.009333333333333334
+  },
+  {
+   "seed": 1,
+   "family": "U2R",
+   "kernel": "poly",
+   "n_held": 52,
+   "unseen_recall": 0.46153846153846156,
+   "normal_fpr": 0.009666666666666667
+  },
+  {
+   "seed": 1,
+   "family": "U2R",
+   "kernel": "sigmoid",
+   "n_held": 52,
+   "unseen_recall": 0.19230769230769232,
+   "normal_fpr": 0.11466666666666667
+  },
+  {
+   "seed": 1,
+   "family": "U2R",
+   "kernel": "linear",
+   "control_seen_recall": 0.5531914893617021,
+   "n_ctrl": 47
+  },
+  {
+   "seed": 1,
+   "family": "U2R",
+   "kernel": "rbf",
+   "control_seen_recall": 0.48936170212765956,
+   "n_ctrl": 47
+  },
+  {
+   "seed": 1,
+   "family": "U2R",
+   "kernel": "poly",
+   "control_seen_recall": 0.6595744680851063,
+   "n_ctrl": 47
+  },
+  {
+   "seed": 1,
+   "family": "U2R",
+   "kernel": "sigmoid",
+   "control_seen_recall": 0.19148936170212766,
+   "n_ctrl": 47
+  }
+ ]
+}
