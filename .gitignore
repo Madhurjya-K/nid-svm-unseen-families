@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/raw/*
+!data/raw/.gitkeep
+results/**/raw_scores/
+results/**/e7_selection_parts/
+results/**/e9_scores/
+results/**/e7_scores/
