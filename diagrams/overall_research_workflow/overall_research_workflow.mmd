@@ -1,0 +1,8 @@
+flowchart TD
+  N0["Read official KDDTrain+ and KDDTest+"] --> N1
+  N1["Validate features, attack mapping, and source checksums"] --> N2
+  N2["Train-only preprocessing on each sampled subset"] --> N3
+  N3["E1–E6: protocol, error, threshold, LOFO, cost, sensitivity"] --> N4
+  N4["E7–E8: nested selection and disjoint recalibration"] --> N5
+  N5["E9: fresh-seed replication, nine detectors, paired statistics"] --> N6
+  N6["Publish measured tables, curves, configurations, and limitations"]

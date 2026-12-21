@@ -1,0 +1,8 @@
+flowchart TD
+  N0["Remove outer family completely from available pool"] --> N1
+  N1["Within reduced pool, ID scores disjoint validation F1"] --> N2
+  N2["FA rotates over remaining three inner families"] --> N3
+  N3["Fit preprocessing afresh for every inner training subset"] --> N4
+  N4["Mean inner balanced accuracy selects C and bandwidth"] --> N5
+  N5["Train selected setting outside outer family"] --> N6
+  N6["Evaluate outer-family recall and FPR on unseen normals"]

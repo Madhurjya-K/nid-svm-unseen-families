@@ -61,7 +61,7 @@ def candidate_scores(k,x,y,xh,yh,xn,seed):
         m=model(k,c,g*g0,seed);m.fit(x,y);s=m.decision_function(xh)
         if xn is None:value=f1_score(yh,s>0,zero_division=0)
         else:value=.5*(np.mean(s>0)+np.mean(m.decision_function(xn)<=0))
-        rows.append({'kernel':k,'C':c,'gamma_mult':g,'value':float(value)})
+        rows.append({'kernel':k,'C':c,'gamma_mult':g,'value':float(value),'solver_iterations':int(np.max(np.atleast_1d(m.n_iter_))),'iteration_cap_reached':bool(k=='linear' and int(np.max(np.atleast_1d(m.n_iter_)))>=5000)})
     return rows
 
 def selection_task(pool,scope,rule,seed,fam):
@@ -89,7 +89,7 @@ def e7(out):
                     else:tasks.append((pool,scope,rule,seed,fam,str(filename)))
     def work(pool,scope,rule,seed,fam,filename):
         result=selection_task(pool,scope,rule,seed,fam);Path(filename).write_text(json.dumps(result));return result
-    for result in Parallel(n_jobs=2,return_as='generator')(delayed(work)(*t) for t in tasks):rows.extend(result);print('selection fold finished',len(rows),flush=True)
+    for result in Parallel(n_jobs=int(os.environ.get('NID_WORKERS','2')),return_as='generator')(delayed(work)(*t) for t in tasks):rows.extend(result);print('selection fold finished',len(rows),flush=True)
     df=pd.DataFrame(rows);df.to_csv(out/'e7_candidates.csv',index=False)
     selected=[]
     for (scope,rule,k),d in df.groupby(['scope','rule','kernel'],sort=False):

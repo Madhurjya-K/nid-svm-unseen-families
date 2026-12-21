@@ -1,0 +1,6 @@
+{
+  "rows": 252,
+  "capped_fits": 4,
+  "maximum_validation_score_difference": 0.0,
+  "note": "The paper fixes max_iter=5000. Capped candidates are retained, not silently retuned; this audit identifies their scope. No replacement measurements are injected into selection."
+}

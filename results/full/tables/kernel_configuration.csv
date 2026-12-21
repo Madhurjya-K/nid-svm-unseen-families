@@ -1,0 +1,5 @@
+kernel,C
+linear,1.0
+rbf,10.0
+poly,10.0
+sigmoid,0.1

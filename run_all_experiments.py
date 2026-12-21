@@ -12,7 +12,7 @@ def main():
     out=(ROOT/a.output).resolve();out.mkdir(parents=True,exist_ok=True)
     exps=a.experiments.upper().split(',');os.environ['NID_OUTPUT']=str(out)
     meta={'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'platform':platform.platform(),'python':sys.version,'cpu':platform.processor(),'threads':1,'dependencies':{k:importlib.metadata.version(k) for k in ['numpy','pandas','scipy','scikit-learn','matplotlib']},'datasets':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (ROOT/'data/raw').glob('KDD*.txt')},'requested':exps}
-    (out/'environment.json').write_text(json.dumps(meta,indent=2));status={};old=Path.cwd();os.chdir(out)
+    (out/('environment.json' if not (out/'environment.json').exists() else 'environment_resume.json')).write_text(json.dumps(meta,indent=2));status=json.loads((out/'status.json').read_text()) if (out/'status.json').exists() else {};old=Path.cwd();os.chdir(out)
     try:
         if any(x in exps for x in ['E1','E2','E3','E4','E5']):
             import nid_svm as N
@@ -37,6 +37,14 @@ def main():
                 status[e]={'state':'completed','elapsed_s':time.perf_counter()-t};(out/'status.json').write_text(json.dumps(status,indent=2))
         import build_outputs
         build_outputs.build(out)
+        status.pop('failure',None)
+        (out/'status.json').write_text(json.dumps(status,indent=2))
+        if all((out/f).exists() for f in ['e7_nested.csv','e8_recalibration.csv','e9_statistics.csv']):
+            import validate_outputs
+            validate_outputs.validate(out)
+        if (out/'results_main.json').exists():
+            import finalize_results
+            finalize_results.finalize(out)
     except BaseException as err:
         status['failure']={'message':str(err),'traceback':traceback.format_exc()};raise
     finally:

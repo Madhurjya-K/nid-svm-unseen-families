@@ -46,7 +46,7 @@ def test_unsw_schema():
     tr,te,features,cats,nums=load();assert len(features)==42;assert set(cats)=={'proto','service','state'};assert 'attack_cat' not in features;assert 'id' not in features
 
 def test_measured_scores_replay():
-    out=ROOT/'results/paper_verified';p=out/'results_main.json'
+    out=ROOT/'results/full' if (ROOT/'results/full/results_main.json').exists() else ROOT/'results/paper_verified';p=out/'results_main.json'
     if not p.exists():pytest.skip('Full results not yet available')
     import zipfile
     archive=out/'raw_scores.zip'

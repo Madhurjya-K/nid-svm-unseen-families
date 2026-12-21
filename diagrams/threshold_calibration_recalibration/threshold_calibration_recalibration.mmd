@@ -1,0 +1,8 @@
+flowchart TD
+  N0["Fit classifier only on labelled training records"] --> N1
+  N1["E3: quantile on hold-out normal scores → transfer unchanged"] --> N2
+  N2["E8: sample m target normals → set quantile threshold"] --> N3
+  N3["Remove every calibration record from target evaluation"] --> N4
+  N4["Evaluate remaining target normals and all target attacks"] --> N5
+  N5["Repeat 50 independently seeded draws; report distribution"] --> N6
+  N6["Matched-FPR test-label thresholds are analysis only, not deployment"]
